@@ -5,11 +5,13 @@ import { useAuth } from '../../context/AuthContext.jsx';
 const LINKS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/history', label: 'History' },
+  { to: '/performance', label: 'Performance' },
   { to: '/settings', label: 'Settings' },
 ];
 
 export function NavBar() {
   const { user, logout } = useAuth();
+  const links = user?.role === 'admin' ? [...LINKS, { to: '/admin', label: 'Admin' }] : LINKS;
 
   return (
     <nav className="app-nav">
@@ -17,7 +19,7 @@ export function NavBar() {
         LedgerVoice
       </NavLink>
       <div className="app-nav-links">
-        {LINKS.map((link) => (
+        {links.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}

@@ -73,7 +73,7 @@ function safeHostname(url) {
 
 // One concept per enabled topic, picking the first one not already surfaced/excluded — PRD
 // §6: "a static, admin-curated seed list... not invented on the fly," rotated per user.
-async function surfaceNextConcept(env, user) {
+export async function surfaceNextConcept(env, user) {
   const topics = await env.DB.prepare(
     'SELECT DISTINCT topic_key FROM user_sources WHERE user_id = ? AND enabled = 1 AND topic_key IS NOT NULL'
   ).bind(user.id).all();
@@ -107,7 +107,7 @@ async function surfaceNextConcept(env, user) {
 // Deadlines within their configured reminder window — PRD §8.12. Seed data ships with
 // next_due_date = NULL (placeholder, PRD §12 item 5) so those are silently skipped until an
 // admin fills in real dates via the admin deadline-calendar editor (§8.11).
-async function surfaceUpcomingDeadlines(env, user) {
+export async function surfaceUpcomingDeadlines(env, user) {
   const topics = await env.DB.prepare(
     'SELECT DISTINCT topic_key FROM user_sources WHERE user_id = ? AND enabled = 1 AND topic_key IS NOT NULL'
   ).bind(user.id).all();

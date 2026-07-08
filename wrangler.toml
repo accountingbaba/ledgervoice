@@ -38,7 +38,6 @@ ENVIRONMENT = "production"
 # All AI/search/email provider keys are BYOK — each signed-up user enters their own in
 # Settings > API Keys after signup (PRD §8.3). None of those are instance-level secrets.
 #
-# Cron Trigger for the daily automated research run ships in v1.1 per PRD §13 phasing —
-# not yet enabled here. When it is, add:
-# [triggers]
-# crons = ["0 3 * * *"]
+# Daily automated research run (PRD §8.5, §13 — v1.1): NOT configured here. Cloudflare Pages
+# Functions don't support Cron Triggers/scheduled() handlers, so the cron job is a separate
+# Worker service — see wrangler.cron.toml + cron/index.js, deployed with `npm run cron:deploy`.

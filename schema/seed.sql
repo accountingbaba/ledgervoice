@@ -76,16 +76,22 @@ INSERT OR IGNORE INTO concepts (id, topic_key, title, prompt_seed) VALUES
   ('cn-07', 'rbi_banking', 'FEMA compliance for a first-time exporter', 'Explain the basic FEMA compliance steps a business must follow when it starts exporting.'),
   ('cn-08', 'ind_as', 'Ind AS 115 — revenue recognition basics', 'Explain the five-step revenue recognition model under Ind AS 115 in plain language.');
 
--- ── Starter statutory deadline calendar (placeholder — admin should verify exact dates) ──
-
+-- ── Starter statutory deadline calendar ──────────────────────────────────────────────
+-- next_due_date values below are the next real occurrence as of this seed's authoring date
+-- (2026-07-08), computed from each row's recurrence_rule — not a live feed (PRD §8.12), so
+-- these will go stale as each date passes. The admin deadline-calendar editor (PRD §8.11) is
+-- the intended place to roll these forward; dl-09/dl-10 (AGM-relative ROC filings) don't have
+-- a fixed calendar date at all since they depend on each company's actual AGM date — the value
+-- below assumes a representative 30 September AGM (the common case for a 31 March year-end)
+-- and should be treated as a placeholder to correct per-company, same as v1's original caveat.
 INSERT OR IGNORE INTO deadlines_calendar (id, title, category, recurrence_rule, next_due_date, reminder_days_before) VALUES
-  ('dl-01', 'GSTR-3B filing', 'gst', 'monthly, by the 20th', NULL, 7),
-  ('dl-02', 'GSTR-1 filing', 'gst', 'monthly, by the 11th', NULL, 5),
-  ('dl-03', 'TDS payment', 'direct_tax', 'monthly, by the 7th of the following month', NULL, 5),
-  ('dl-04', 'TDS return (24Q/26Q) filing', 'direct_tax', 'quarterly, by the 31st of the month following quarter end', NULL, 10),
-  ('dl-05', 'Advance tax installment', 'direct_tax', 'quarterly, 15 Jun / 15 Sep / 15 Dec / 15 Mar', NULL, 10),
-  ('dl-06', 'ITR filing (non-audit cases)', 'direct_tax', 'annual, 31 July', NULL, 21),
-  ('dl-07', 'Tax audit report filing (Form 3CA/3CB-3CD)', 'audit_assurance', 'annual, 30 September', NULL, 21),
-  ('dl-08', 'ITR filing (audit cases)', 'direct_tax', 'annual, 31 October', NULL, 21),
-  ('dl-09', 'ROC AOC-4 filing', 'company_law', 'annual, within 30 days of AGM', NULL, 14),
-  ('dl-10', 'ROC MGT-7 filing', 'company_law', 'annual, within 60 days of AGM', NULL, 14);
+  ('dl-01', 'GSTR-3B filing', 'gst', 'monthly, by the 20th', '2026-07-20', 7),
+  ('dl-02', 'GSTR-1 filing', 'gst', 'monthly, by the 11th', '2026-07-11', 5),
+  ('dl-03', 'TDS payment', 'direct_tax', 'monthly, by the 7th of the following month', '2026-08-07', 5),
+  ('dl-04', 'TDS return (24Q/26Q) filing', 'direct_tax', 'quarterly, by the 31st of the month following quarter end', '2026-07-31', 10),
+  ('dl-05', 'Advance tax installment', 'direct_tax', 'quarterly, 15 Jun / 15 Sep / 15 Dec / 15 Mar', '2026-09-15', 10),
+  ('dl-06', 'ITR filing (non-audit cases)', 'direct_tax', 'annual, 31 July', '2026-07-31', 21),
+  ('dl-07', 'Tax audit report filing (Form 3CA/3CB-3CD)', 'audit_assurance', 'annual, 30 September', '2026-09-30', 21),
+  ('dl-08', 'ITR filing (audit cases)', 'direct_tax', 'annual, 31 October', '2026-10-31', 21),
+  ('dl-09', 'ROC AOC-4 filing', 'company_law', 'annual, within 30 days of AGM', '2026-10-30', 14),
+  ('dl-10', 'ROC MGT-7 filing', 'company_law', 'annual, within 60 days of AGM', '2026-11-29', 14);

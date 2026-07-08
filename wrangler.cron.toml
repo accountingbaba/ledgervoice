@@ -1,0 +1,25 @@
+# Separate Worker for the daily Cron Trigger (PRD §8.5, §13 — v1.1). Cloudflare Pages
+# Functions don't support scheduled()/cron triggers, so this is deployed independently from
+# the main Pages project (wrangler.toml), sharing the same D1 database.
+#
+# First-time setup:
+#   1. Set database_id below to the same value as wrangler.toml's.
+#   2. Set the same ENCRYPTION_KEY secret as the main Pages project (research.js decrypts each
+#      user's BYOK provider keys via functions/lib/keys.js, which reads env.ENCRYPTION_KEY —
+#      without it every user's daily run fails silently, caught per-user but useless):
+#        wrangler secret put ENCRYPTION_KEY --config wrangler.cron.toml
+#   3. npm run cron:deploy — registers both the Worker and its Cron Trigger.
+# Re-run cron:deploy to redeploy after future changes to cron/index.js or functions/lib/research.js.
+
+name = "ledgervoice-cron"
+main = "cron/index.js"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ledgervoice-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

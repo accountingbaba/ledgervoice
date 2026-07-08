@@ -15,6 +15,8 @@ export const editDraft = (id, instruction) => post(`/api/drafts/${id}/edit`, { i
 export const repurposeDraft = (id) => post(`/api/drafts/${id}/repurpose`);
 export const approveDraft = (id) => post(`/api/drafts/${id}/approve`);
 export const generateImage = (id) => post(`/api/drafts/${id}/image`);
+export const getPerformanceLog = (id) => get(`/api/drafts/${id}/performance`);
+export const logPerformance = (id, entry) => post(`/api/drafts/${id}/performance`, entry);
 
 // GET /api/drafts/:id/image returns raw JPEG bytes — used directly as an <img src>; this probe
 // is only for deciding whether to render the image or an empty state before one exists.

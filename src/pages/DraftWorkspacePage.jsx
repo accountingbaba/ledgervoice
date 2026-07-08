@@ -12,6 +12,7 @@ import { EditBox } from '../components/draft/EditBox.jsx';
 import { RepurposeAction } from '../components/draft/RepurposeAction.jsx';
 import { ChannelTabs } from '../components/draft/ChannelTabs.jsx';
 import { ImagePanel } from '../components/draft/ImagePanel.jsx';
+import { PerformancePanel } from '../components/draft/PerformancePanel.jsx';
 
 export function DraftWorkspacePage() {
   const { id } = useParams();
@@ -86,6 +87,13 @@ export function DraftWorkspacePage() {
           onGenerate={generateImage}
         />
       </Card>
+
+      {draft.status === 'approved' && (
+        <Card>
+          <h3 style={{ marginBottom: 'var(--space-3)' }}>Performance</h3>
+          <PerformancePanel draftId={draft.id} />
+        </Card>
+      )}
     </div>
   );
 }

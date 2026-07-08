@@ -5,6 +5,7 @@ const TABS = [
   { to: '/settings/profile', label: 'Profile' },
   { to: '/settings/keys', label: 'API Keys' },
   { to: '/settings/topics', label: 'Topics & Sources' },
+  { to: '/settings/prompts', label: 'Prompts' },
 ];
 
 export function SettingsLayout() {

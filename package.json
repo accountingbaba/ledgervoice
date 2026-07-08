@@ -15,6 +15,8 @@
     "db:init:local": "wrangler d1 execute ledgervoice-db --local --file=./schema/schema.sql",
     "db:seed": "wrangler d1 execute ledgervoice-db --file=./schema/seed.sql",
     "db:seed:local": "wrangler d1 execute ledgervoice-db --local --file=./schema/seed.sql",
+    "cron:dev": "wrangler dev --config wrangler.cron.toml --test-scheduled",
+    "cron:deploy": "wrangler deploy --config wrangler.cron.toml",
     "test": "vitest run"
   },
   "devDependencies": {

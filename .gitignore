@@ -8,3 +8,14 @@ dist/
 # Never commit real ICAI artwork sourcing notes that might contain private licensing
 # correspondence — keep only the final approved asset + its usage spec.
 assets/icai-logo/*.tmp
+
+# ICAI's official trademark master files are not ours to redistribute — each self-hoster
+# downloads their own copy from ICAI directly. Only usage-spec.md (our own rules writeup)
+# and README.md ship in the repo.
+assets/icai-logo/official/
+public/assets/icai-ca-india-logo.png
+
+# Personal local-dev convenience files — machine-specific paths, not needed by self-hosters.
+.claude/launch.json
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
