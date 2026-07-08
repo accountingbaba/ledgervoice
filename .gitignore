@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+
+# Never commit real ICAI artwork sourcing notes that might contain private licensing
+# correspondence — keep only the final approved asset + its usage spec.
+assets/icai-logo/*.tmp

@@ -1,0 +1,32 @@
+{
+  "name": "ledgervoice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted, open-source content marketing copilot for Chartered Accountants, with built-in ICAI compliance checks.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev public",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "db:init": "wrangler d1 execute ledgervoice-db --file=./schema/schema.sql",
+    "db:init:local": "wrangler d1 execute ledgervoice-db --local --file=./schema/schema.sql",
+    "db:seed": "wrangler d1 execute ledgervoice-db --file=./schema/seed.sql",
+    "db:seed:local": "wrangler d1 execute ledgervoice-db --local --file=./schema/seed.sql",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "wrangler": "^3.101.0",
+    "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-router-dom": "^6.28.0",
+    "@cf-wasm/photon": "^0.3.6"
+  }
+}

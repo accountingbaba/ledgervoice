@@ -1,0 +1,44 @@
+name = "ledgervoice"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Local dev note: run `wrangler pages dev public` (or `npm run pages:dev`) with NO --d1/--r2
+# CLI flags. Passing `--d1 DB=... --r2 R2_ASSETS=...` on the command line makes wrangler
+# 3.x compute a *different* local persistence identity than `wrangler d1 execute --local`
+# uses (which reads the [[d1_databases]] block below) — the two end up pointing at separate,
+# out-of-sync local SQLite files, and endpoints fail with "no such table" errors even though
+# the schema was definitely applied. Letting `pages dev` read the bindings straight from this
+# file keeps both commands aligned. Confirmed against wrangler 3.114.17.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ledgervoice-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "R2_ASSETS"
+# Note: "ASSETS" is a reserved binding name in Cloudflare Pages projects — do not rename this
+# back to "ASSETS", wrangler will reject the config.
+bucket_name = "ledgervoice-assets"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Secrets — set these via: wrangler secret put SECRET_NAME
+#
+# Instance-wide (required, not tied to any one user):
+#   ENCRYPTION_KEY        — random 32-byte value (base64), used to encrypt/decrypt every user's
+#                            BYOK API keys at rest. Generate once with:
+#                              openssl rand -base64 32
+#                            If this is ever lost or rotated without re-encrypting existing rows,
+#                            previously saved user API keys become unreadable (see PRD §8.3).
+#   SESSION_COOKIE_SECRET — random value used to sign session-related tokens. Generate the same way.
+#
+# All AI/search/email provider keys are BYOK — each signed-up user enters their own in
+# Settings > API Keys after signup (PRD §8.3). None of those are instance-level secrets.
+#
+# Cron Trigger for the daily automated research run ships in v1.1 per PRD §13 phasing —
+# not yet enabled here. When it is, add:
+# [triggers]
+# crons = ["0 3 * * *"]
